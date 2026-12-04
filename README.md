@@ -8,6 +8,21 @@ Download the latest **`lazerlock.apk`** from [Releases](../../releases/latest), 
 below. Once set up, the phone updates itself from this repo's releases — you never repeat this setup for future
 versions.
 
+## What LazerLock does
+
+Everything is configured in the app behind the admin PIN:
+
+- **Restrictions** — factory reset, safe boot, adding users, Wi-Fi/Bluetooth/hotspot, USB file transfer and more.
+- **Website &amp; app filtering** — an always-on DNS-filtering VPN with category blocks and allow/block lists. Turning
+  the VPN on also locks Private DNS automatically, so an encrypted custom DNS can't route around the filter.
+- **Screen time** — daily limits, schedules (e.g. school hours, bedtime) and per-app limits; the child can ask for more.
+- **Apps** — pause, pause &amp; hide, block installs/uninstalls; block an app's in-app browser or its "App info" page;
+  **hide pictures** in Play Store, Spotify and Maps.
+- **Calls &amp; messages** — block outgoing calls (LazerLock becomes the phone app only while this is on) and SMS.
+- **Account/reset protection**, self-healing accessibility, and silent self-updates from this repo.
+
+A **setup password** gates first-time setup, so a side-loaded copy can't be configured by someone who doesn't have it.
+
 ## Set up a phone
 
 LazerLock becomes the phone's **Device Owner**, which manages the whole device. You do this once, over ADB.
@@ -37,12 +52,16 @@ adb shell dpm set-device-owner com.lazerlock.mdm/.enforcement.AdminReceiver
 If the second command fails with *"Not allowed to set the device owner because there are already some accounts on
 the device"*, an account is still on the phone — remove all accounts and run it again.
 
-Then open **LazerLock** on the phone, set an admin PIN, and **write down the recovery key** — it's the only way back
-in if you forget the PIN without wiping the phone.
+Then open **LazerLock** on the phone and enter the **setup password** (ask the owner for it) — the phone can't be set
+up without it. Then set an admin PIN, and **write down the recovery key** — it's the only way back in if you forget the
+PIN without wiping the phone. If you don't have the setup password, the same screen has a button to release the phone
+from LazerLock so it can be uninstalled.
 
-### 3 — Grant the two extra permissions
+### 3 — Grant the extra permissions
 
-Android won't let a Device Owner grant these to itself, so grant them once over ADB. Both survive updates and reboots.
+Android won't let a Device Owner grant these to itself, so grant them once over ADB. They survive updates and reboots.
+(LazerLock's first-launch "Finish setup" step also deep-links any of these it can, so you can grant them on the phone
+instead of over ADB — except WRITE_SECURE_SETTINGS, which is ADB-only.)
 
 **Usage access** — for accurate screen-time counting:
 
@@ -58,6 +77,15 @@ lets LazerLock switch its accessibility service back on if it's turned off:
 ```sh
 adb shell pm grant com.lazerlock.mdm android.permission.WRITE_SECURE_SETTINGS
 ```
+
+**Unrestricted battery** — so Android doesn't put LazerLock to sleep and its protection keeps running:
+
+```sh
+adb shell dumpsys deviceidle whitelist +com.lazerlock.mdm
+```
+
+(Or by hand: Settings → Apps → LazerLock → Battery → Unrestricted. On first launch LazerLock also offers a shortcut to
+this and to any other permission ADB didn't grant.)
 
 ### Done
 
