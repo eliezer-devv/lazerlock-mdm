@@ -21,7 +21,8 @@ Everything is configured in the app behind the admin PIN:
 - **Calls &amp; messages** — block outgoing calls (LazerLock becomes the phone app only while this is on) and SMS.
 - **Account/reset protection**, self-healing accessibility, and silent self-updates from this repo.
 
-A **setup password** gates first-time setup, so a side-loaded copy can't be configured by someone who doesn't have it.
+A **license key** is needed to set up a phone: it's checked once, online, during setup, and then belongs to that phone
+until LazerLock is removed. [Privacy policy](https://lazerlock-api.lazerlock.workers.dev/privacy).
 
 ## Set up a phone
 
@@ -52,10 +53,14 @@ adb shell dpm set-device-owner com.lazerlock.mdm/.enforcement.AdminReceiver
 If the second command fails with *"Not allowed to set the device owner because there are already some accounts on
 the device"*, an account is still on the phone — remove all accounts and run it again.
 
-Then open **LazerLock** on the phone and enter the **setup password** (ask the owner for it) — the phone can't be set
-up without it. Then set an admin PIN, and **write down the recovery key** — it's the only way back in if you forget the
-PIN without wiping the phone. If you don't have the setup password, the same screen has a button to release the phone
-from LazerLock so it can be uninstalled.
+Then connect the phone to the **internet** (Wi-Fi or mobile data), open **LazerLock**, and enter your **license key**,
+your first and last name, and your email. The phone can't be set up without a key. Then set an admin PIN, and **write down the
+recovery key** — it's the only way back in if you forget the PIN without wiping the phone. If you don't have a license
+key, the same screen has a button to release the phone from LazerLock so it can be uninstalled.
+
+A key works on one phone at a time. **Removing LazerLock while the phone is online** (Settings → Remove management)
+frees the key so you can use it on another phone. A key isn't freed if the phone is factory reset, or if LazerLock
+is removed without internet.
 
 ### 3 — Grant the extra permissions
 
@@ -95,14 +100,14 @@ releases.
 
 ## Forgot the admin PIN?
 
-Open the **[unlock page](https://eliezer-devv.github.io/lazerlock-mdm/unlock/)** on any phone or computer, type your
+Open the **[unlock page](https://lazerlock-api.lazerlock.workers.dev/unlock)** on any phone or computer, type your
 recovery key and the number the phone shows, and type the code it gives back on the phone. Everything is worked out in
 your browser; nothing is sent or saved, and it's useless without your recovery key.
 
 ## Reset-protection account ID
 
 To find a Google account's numeric ID (used for reset protection in the app), open the
-**[account-ID page](https://eliezer-devv.github.io/lazerlock-mdm/google-id/)** and sign in with that account on your
+**[account-ID page](https://lazerlock-api.lazerlock.workers.dev/google-id)** and sign in with that account on your
 own device. It shows the account's email and ID; nothing is saved or sent anywhere else, and no account is added to
 any phone.
 
@@ -110,8 +115,7 @@ any phone.
 
 - **Releases** — the signed LazerLock APKs. Managed phones check this repository's releases to update themselves
   (stable releases for everyone, pre-releases only for phones on the Test builds channel).
-- **`unlock/`** — the forgotten-PIN unlock page (above), served by GitHub Pages.
-- **`google-id/`** — the Google account-ID lookup (above), served by GitHub Pages.
 
-Files here are published from the private repository (this README from `public/README.md`, the pages from
-`tools/unlock.html` and `tools/google-id.html`); change them there, not here.
+The unlock page and the Google account-ID page (above) are served by LazerLock's own server.
+
+This README is published from the private repository (`public/README.md`); change it there, not here.
