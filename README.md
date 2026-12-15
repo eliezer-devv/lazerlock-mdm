@@ -4,8 +4,10 @@ This public repository holds what phones and parents need to reach without a Git
 APKs and two helper pages. **No app code lives here;** the code is in the private `lazerlock-mdm-private`
 repository.
 
-Download the latest **`lazerlock.apk`** from [Releases](../../releases/latest), then set up the phone over ADB
-below. Once set up, the phone updates itself from this repo's releases — you never repeat this setup for future
+**Easiest: set up online** at **[lazerlock-api.lazerlock.workers.dev/setup](https://lazerlock-api.lazerlock.workers.dev/setup)**.
+Plug the phone into a computer, open that page in Chrome or Edge, and follow its steps: it installs the latest
+LazerLock, makes it Device Owner and grants its permissions for you, even with accounts still on the phone (on many phones). Or download
+the latest **`lazerlock.apk`** from [Releases](../../releases/latest) and set up the phone over ADB as below. Once set up, the phone updates itself from this repo's releases — you never repeat this setup for future
 versions.
 
 ## What LazerLock does
@@ -26,7 +28,9 @@ until LazerLock is removed. [Privacy policy](https://lazerlock-api.lazerlock.wor
 
 ## Set up a phone
 
-LazerLock becomes the phone's **Device Owner**, which manages the whole device. You do this once, over ADB.
+LazerLock becomes the phone's **Device Owner**, which manages the whole device. You do this once, over ADB — either
+with the [online setup page](https://lazerlock-api.lazerlock.workers.dev/setup), which runs these same steps from
+Chrome or Edge, or by hand as below.
 
 ### What you need
 
