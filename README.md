@@ -19,6 +19,7 @@ Everything is configured in the app behind the admin PIN:
   the VPN on also locks Private DNS automatically, so an encrypted custom DNS can't route around the filter.
 - **Screen time** — daily limits, schedules (e.g. school hours, bedtime) and per-app limits; the child can ask for more.
 - **Apps** — pause, pause &amp; hide, block installs/uninstalls; block an app's in-app browser or its "App info" page;
+  choose which websites each app (Gmail and browsers too) may open inside itself;
   **hide pictures** in Play Store, Spotify and Maps.
 - **Calls &amp; messages** — block outgoing calls (LazerLock becomes the phone app only while this is on) and SMS.
 - **Account/reset protection**, self-healing accessibility, and silent self-updates from this repo.
@@ -80,8 +81,8 @@ adb shell appops set com.lazerlock.mdm GET_USAGE_STATS allow
 
 (You can also do this by hand: Settings → Usage access → LazerLock.)
 
-**Keep the accessibility service on** — needed for WhatsApp blocking, in-app-browser blocking and app time limits, and
-lets LazerLock switch its accessibility service back on if it's turned off:
+**Let LazerLock manage its accessibility service** — LazerLock switches it on while a setting needs it (WhatsApp
+blocking, in-app-browser blocking, app time limits and others), keeps it on, and switches it off when nothing does:
 
 ```sh
 adb shell pm grant com.lazerlock.mdm android.permission.WRITE_SECURE_SETTINGS
@@ -95,6 +96,25 @@ adb shell dumpsys deviceidle whitelist +com.lazerlock.mdm
 
 (Or by hand: Settings → Apps → LazerLock → Battery → Unrestricted. On first launch LazerLock also offers a shortcut to
 this and to any other permission ADB didn't grant.)
+
+**Background use and exact alarms** — so Android doesn't stop LazerLock for background use (Android 9+), and schedules
+start on time (Android 12+; on older phones the second command says the operation is unknown, which is fine):
+
+```sh
+adb shell appops set com.lazerlock.mdm RUN_ANY_IN_BACKGROUND allow
+adb shell appops set com.lazerlock.mdm SCHEDULE_EXACT_ALARM allow
+```
+
+**Switch on the accessibility service** — so the phone doesn't ask for it later (this replaces any other accessibility
+services; a freshly set-up phone has none):
+
+```sh
+adb shell settings put secure enabled_accessibility_services com.lazerlock.mdm/com.lazerlock.mdm.accessibility.LazerLockAccessibilityService
+adb shell settings put secure accessibility_enabled 1
+```
+
+(If you skip this, LazerLock switches it on by itself when a setting needs it, using the WRITE_SECURE_SETTINGS grant
+above. If nothing needs it, LazerLock switches it off again.)
 
 ### Done
 
