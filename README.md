@@ -4,7 +4,7 @@ This public repository holds what phones and parents need to reach without a Git
 APKs and two helper pages. **No app code lives here;** the code is in the private `lazerlock-mdm-private`
 repository.
 
-**Easiest: set up online** at **[lazerlock-api.lazerlock.workers.dev/setup](https://lazerlock-api.lazerlock.workers.dev/setup)**.
+**Easiest: set up online** at **[site.lazerlock.workers.dev/setup](https://site.lazerlock.workers.dev/setup)**.
 Plug the phone into a computer, open that page in Chrome or Edge, and follow its steps: it installs the latest
 LazerLock, makes it Device Owner and grants its permissions for you, even with accounts still on the phone (on many phones). Or download
 the latest **`lazerlock.apk`** from [Releases](../../releases/latest) and set up the phone over ADB as below. Once set up, the phone updates itself from this repo's releases — you never repeat this setup for future
@@ -25,12 +25,12 @@ Everything is configured in the app behind the admin PIN:
 - **Account/reset protection**, self-healing accessibility, and silent self-updates from this repo.
 
 A **license key** is needed to set up a phone: it's checked once, online, during setup, and then belongs to that phone
-until LazerLock is removed. [Privacy policy](https://lazerlock-api.lazerlock.workers.dev/privacy).
+until LazerLock is removed. [Privacy policy](https://site.lazerlock.workers.dev/privacy).
 
 ## Set up a phone
 
 LazerLock becomes the phone's **Device Owner**, which manages the whole device. You do this once, over ADB — either
-with the [online setup page](https://lazerlock-api.lazerlock.workers.dev/setup), which runs these same steps from
+with the [online setup page](https://site.lazerlock.workers.dev/setup), which runs these same steps from
 Chrome or Edge, or by hand as below.
 
 ### What you need
@@ -124,14 +124,14 @@ releases.
 
 ## Forgot the admin PIN?
 
-Open the **[unlock page](https://lazerlock-api.lazerlock.workers.dev/unlock)** on any phone or computer, type your
+Open the **[unlock page](https://site.lazerlock.workers.dev/unlock)** on any phone or computer, type your
 recovery key and the number the phone shows, and type the code it gives back on the phone. Everything is worked out in
 your browser; nothing is sent or saved, and it's useless without your recovery key.
 
 ## Reset-protection account ID
 
 To find a Google account's numeric ID (used for reset protection in the app), open the
-**[account-ID page](https://lazerlock-api.lazerlock.workers.dev/google-id)** and sign in with that account on your
+**[account-ID page](https://site.lazerlock.workers.dev/google-id)** and sign in with that account on your
 own device. It shows the account's email and ID; nothing is saved or sent anywhere else, and no account is added to
 any phone.
 
